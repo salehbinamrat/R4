@@ -101,7 +101,7 @@ if (!isset($_SESSION["mikhmon"])) {
 	<div class="col-12">
   		<div class="card" >
   			<div class="card-header">
-  				<h3 class="card-title"><i class="fa fa-gear"></i> <?= $_session_settings ?> &nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer " title="Reload data"></i></h3>
+  				<h3 class="card-title"><i class="fa fa-gear"></i> <?= $_session_settings ?> &nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer " title="<?= isset($langid) && $langid === 'ar' ? 'إعادة تحميل البيانات' : 'Reload data' ?>"></i></h3>
   			</div>
         <div class="card-body">
     	   <div class="row">
@@ -115,7 +115,7 @@ if (!isset($_SESSION["mikhmon"])) {
                   <table class="table">
                     <tr>
                       <td><?= $_session_name ?></td>
-                      <td><input class="form-control" id="sessname" type="text" name="sessname" title="Session Name" value="<?php if (explode("-",$session)[0] == "new") {
+                      <td><input class="form-control" id="sessname" type="text" name="sessname" title="<?= isset($langid) && $langid === 'ar' ? 'اسم الجلسة' : 'Session Name' ?>" value="<?php if (explode("-",$session)[0] == "new") {
                                                                                                                               echo "";
                                                                                                                             } else {
                                                                                                                               echo $session;
@@ -133,20 +133,20 @@ if (!isset($_SESSION["mikhmon"])) {
         	     <div class="card-body">
 				<table class="table table-sm">
 					<tr>
-	  					<td class="align-middle">IP MikroTik </td><td><input class="form-control" type="text" size="15" name="ipmik" title="IP MikroTik / IP Cloud MikroTik" value="<?= $iphost; ?>" required="1"/></td>
+	  					<td class="align-middle"><?= isset($langid) && $langid === 'ar' ? 'عنوان IP للراوتر' : 'IP MikroTik' ?> </td><td><input class="form-control" type="text" size="15" name="ipmik" title="<?= isset($langid) && $langid === 'ar' ? 'عنوان IP أو IP Cloud للراوتر' : 'IP MikroTik / IP Cloud MikroTik' ?>" value="<?= $iphost; ?>" required="1"/></td>
 					</tr>
 					<tr>
-						<td class="align-middle">Username  </td><td><input class="form-control" id="usermk" type="text" size="10" name="usermik" title="User MikroTik" value="<?= $userhost; ?>" required="1"/></td>
+						<td class="align-middle"><?= isset($langid) && $langid === 'ar' ? 'اسم المستخدم' : 'Username' ?>  </td><td><input class="form-control" id="usermk" type="text" size="10" name="usermik" title="<?= isset($langid) && $langid === 'ar' ? 'اسم مستخدم الراوتر' : 'User MikroTik' ?>" value="<?= $userhost; ?>" required="1"/></td>
 					</tr>
 					<tr>
-						<td class="align-middle">Password  </td><td>
+						<td class="align-middle"><?= isset($langid) && $langid === 'ar' ? 'كلمة المرور' : 'Password' ?>  </td><td>
 							<div class="input-group">
 								<div class="input-group-11 col-box-10">
-        						<input class="group-item group-item-l" id="passmk" type="password" name="passmik" title="Password MikroTik" value="<?= decrypt($passwdhost); ?>" required="1"/>
+        						<input class="group-item group-item-l" id="passmk" type="password" name="passmik" title="<?= isset($langid) && $langid === 'ar' ? 'كلمة مرور الراوتر' : 'Password MikroTik' ?>" value="<?= decrypt($passwdhost); ?>" required="1"/>
         						</div>
             					<div class="input-group-1 col-box-2">
             						<div class="group-item group-item-r pd-2p5 text-center align-middle">
-                						<input title="Show/Hide Password" type="checkbox" onclick="PassMk()">
+                						<input title="<?= isset($langid) && $langid === 'ar' ? 'إظهار أو إخفاء كلمة المرور' : 'Show/Hide Password' ?>" type="checkbox" onclick="PassMk()">
             						</div>
             					</div>
     						</div>
@@ -161,10 +161,10 @@ if (!isset($_SESSION["mikhmon"])) {
                   <span class="connect pointer group-item group-item-md pd-2p5 text-center align-middle" id="<?= $session; ?>&c=settings">Connect</span>
 								</div>
 								<div class="input-group-3">	
-                  <span class="pointer group-item group-item-md pd-2p5 text-center align-middle" id="ping_test">Ping</span>
+                  <span class="pointer group-item group-item-md pd-2p5 text-center align-middle" id="ping_test"><?= isset($langid) && $langid === 'ar' ? 'اختبار الاتصال' : 'Ping' ?></span>
               	</div>
               	<div class="input-group-1">	
-									<div style="cursor: pointer;" class="group-item group-item-r pd-2p5 text-center" onclick="location.reload();" title="Reload Data"><i class="fa fa-refresh"></i></div>
+									<div style="cursor: pointer;" class="group-item group-item-r pd-2p5 text-center" onclick="location.reload();" title="<?= isset($langid) && $langid === 'ar' ? 'إعادة تحميل البيانات' : 'Reload Data' ?>"><i class="fa fa-refresh"></i></div>
 								</div>
             		</div>	
     					</td>
@@ -180,18 +180,18 @@ if (!isset($_SESSION["mikhmon"])) {
 <div class="col-12">
 	<div class="card">
         <div class="card-header">
-            <h3 class="card-title">Mikhmon Data</h3>
+            <h3 class="card-title"><?= isset($langid) && $langid === 'ar' ? 'بيانات MIKHMON' : 'Mikhmon Data' ?></h3>
         </div>
     <div class="card-body">    
 	<table class="table table-sm">
 	<tr>
-	<td class="align-middle"><?= $_hotspot_name ?>  </td><td><input class="form-control" type="text" size="15" maxlength="50" name="hotspotname" title="Hotspot Name" value="<?= $hotspotname; ?>" required="1"/></td>
+	<td class="align-middle"><?= $_hotspot_name ?>  </td><td><input class="form-control" type="text" size="15" maxlength="50" name="hotspotname" title="<?= isset($langid) && $langid === 'ar' ? 'اسم الهوتسبوت' : 'Hotspot Name' ?>" value="<?= $hotspotname; ?>" required="1"/></td>
 	</tr>
 	<tr>
 	<td class="align-middle"><?= $_dns_name ?>  </td><td><input class="form-control" type="text" size="15" maxlength="500" name="dnsname" title="DNS Name [IP->Hotspot->Server Profiles->DNS Name]" value="<?= $dnsname; ?>" required="1"/></td>
 	</tr>
 	<tr>
-	<td class="align-middle"><?= $_currency ?>  </td><td><input class="form-control" type="text" size="3" maxlength="4" name="currency" title="currency" value="<?= $currency; ?>" required="1"/></td>
+	<td class="align-middle"><?= $_currency ?>  </td><td><input class="form-control" type="text" size="3" maxlength="4" name="currency" title="<?= isset($langid) && $langid === 'ar' ? 'العملة' : 'currency' ?>" value="<?= $currency; ?>" required="1"/></td>
 	</tr>
 	<tr> 
 	<td class="align-middle"><?= $_auto_reload ?></td><td>
@@ -226,7 +226,7 @@ if (!isset($_SESSION["mikhmon"])) {
     </td>
 	</tr>
 	<tr>
-	<td class="align-middle"><?= $_traffic_interface ?></td><td><input class="form-control" type="number" min="1" max="99" name="iface" title="Traffic Interface" value="<?= $iface; ?>" required="1"/></td>
+	<td class="align-middle"><?= $_traffic_interface ?></td><td><input class="form-control" type="number" min="1" max="99" name="iface" title="<?= isset($langid) && $langid === 'ar' ? 'واجهة حركة البيانات' : 'Traffic Interface' ?>" value="<?= $iface; ?>" required="1"/></td>
 	</tr>
   <?php if (empty($livereport)) {
   } else { ?>

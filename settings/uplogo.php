@@ -113,7 +113,7 @@ if (!isset($_SESSION["mikhmon"])) {
                 <input style="cursor: pointer; " type="file" class="group-item group-item-l" name="UploadLogo" >
             </div>
             <div class="input-group-2 col-box-4">
-                <input style="cursor: pointer; font-size: 14px; padding:8px;" class="group-item group-item-r" type="submit" value="<?= $_upload ?>" title="Upload logo" name="submit">
+                <input style="cursor: pointer; font-size: 14px; padding:8px;" class="group-item group-item-r" type="submit" value="<?= $_upload ?>" title="<?= isset($langid) && $langid === 'ar' ? 'رفع الشعار' : 'Upload logo' ?>" name="submit">
             </div>
 
       </form>

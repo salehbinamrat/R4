@@ -104,9 +104,9 @@ if (!isset($_SESSION["mikhmon"])) {
 <div class="card-body">
 	<div>
 		<div style="padding-bottom: 5px; padding-top: 5px; display: table-row;">	   
-		  <input id="filterTable" type="text" class="form-control" style="float:left; margin-top: 6px; max-width: 150px;" placeholder="Search..">&nbsp;
-		  <button class="btn bg-primary " onclick="exportTableToCSV('user-log-mikhmon-<?= $filedownload; ?>.csv')" title="Download user log"><i class="fa fa-download"></i> CSV</button>
-		  <button class="btn bg-primary " onclick="location.href='./?report=userlog&session=<?= $session; ?>';" title="Reload all data"><i class="fa fa-search"></i> ALL</button>
+		  <input id="filterTable" type="text" class="form-control" style="float:left; margin-top: 6px; max-width: 150px;" placeholder="<?= isset($langid) && $langid === 'ar' ? 'بحث...' : 'Search..' ?>">&nbsp;
+		  <button class="btn bg-primary " onclick="exportTableToCSV('user-log-mikhmon-<?= $filedownload; ?>.csv')" title="<?= isset($langid) && $langid === 'ar' ? 'تنزيل سجل المستخدمين' : 'Download user log' ?>"><i class="fa fa-download"></i> CSV</button>
+		  <button class="btn bg-primary " onclick="location.href='./?report=userlog&session=<?= $session; ?>';" title="<?= isset($langid) && $langid === 'ar' ? 'إعادة تحميل جميع البيانات' : 'Reload all data' ?>"><i class="fa fa-search"></i> ALL</button>
 		</div>
 		<div class="input-group mr-b-10">  
 			<div class="input-group-1 col-box-2">
@@ -130,7 +130,7 @@ if (!isset($_SESSION["mikhmon"])) {
     		</select>
 			</div>
 			<div class="input-group-2 col-box-4">
-			<select style="padding:5px;" class="group-item group-item-md" title="Month" id="M">
+			<select style="padding:5px;" class="group-item group-item-md" title="<?= isset($langid) && $langid === 'ar' ? 'الشهر' : 'Month' ?>" id="M">
         			<?php 
 										$idbls = array(1 => "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "okt", "nov", "dec");
 										$idblf = array(1 => "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December");
@@ -153,7 +153,7 @@ if (!isset($_SESSION["mikhmon"])) {
     		</select>
 			</div>
 			<div class="input-group-2 col-box-3">
-			<select style="padding:5px;" class="group-item group-item-md" title="Year" id="Y">
+			<select style="padding:5px;" class="group-item group-item-md" title="<?= isset($langid) && $langid === 'ar' ? 'السنة' : 'Year' ?>" id="Y">
         			<?php 
 										$year = explode("/", $idhr)[2];
 										$year1 = substr($idbl, 3, 4);
@@ -200,12 +200,12 @@ if (!isset($_SESSION["mikhmon"])) {
 				  <th colspan=6 >User Log <?= $filedownload; ?></th>
 				</tr>
 				<tr>
-					<th >Date</th>
-					<th >Time</th>
-					<th >Username</th>
-					<th >address</th>
-					<th >Mac Address</th>
-					<th >Validity</th>
+					<th ><?= isset($langid) && $langid === 'ar' ? 'التاريخ' : 'Date' ?></th>
+					<th ><?= isset($langid) && $langid === 'ar' ? 'الوقت' : 'Time' ?></th>
+					<th ><?= isset($langid) && $langid === 'ar' ? 'اسم المستخدم' : 'Username' ?></th>
+					<th ><?= isset($langid) && $langid === 'ar' ? 'عنوان IP' : 'address' ?></th>
+					<th ><?= isset($langid) && $langid === 'ar' ? 'عنوان MAC' : 'Mac Address' ?></th>
+					<th ><?= isset($langid) && $langid === 'ar' ? 'الصلاحية' : 'Validity' ?></th>
 				</tr>
 				</thead>
 				<tbody>
