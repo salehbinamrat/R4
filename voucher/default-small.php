@@ -14,7 +14,7 @@
 <!-- Username = Password    -->
 <?php if ($usermode == "vc") { ?>
         <tr>
-          <td >Kode Voucher</td>
+          <td ><?= isset($langid) && $langid === 'ar' ? 'رمز الكرت' : 'Kode Voucher' ?></td>
         </tr>
         <tr style="color: black; font-size: 14px;">
           <td style="width:100%; border: 1px solid black; font-weight:bold;"><?= $username; ?></td>
@@ -27,8 +27,8 @@
 <?php 
 } elseif ($usermode == "up") { ?>
           <tr>
-          <td style="width: 50%">Username</td>
-          <td>Password</td>
+          <td style="width: 50%"><?= isset($langid) && $langid === 'ar' ? 'اسم المستخدم' : 'Username' ?></td>
+          <td><?= isset($langid) && $langid === 'ar' ? 'كلمة المرور' : 'Password' ?></td>
         </tr>
         <tr style="color: black; font-size: 14px;">
           <td style="border: 1px solid black; font-weight:bold;"><?= $username; ?></td>

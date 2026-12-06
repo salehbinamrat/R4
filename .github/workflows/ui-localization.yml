@@ -1,7 +1,11 @@
 name: UI Localization Checks
 on:
+  push:
+    branches: [ui/arabic-redglass]
   pull_request:
     branches: [master]
+    types: [opened, reopened, ready_for_review]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -9,10 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Verify PHP syntax of localization changes
+        shell: bash
         run: |
           php -v
-          for file in lang/ar.php lang/isocodelang.php include/lang.php include/theme.php include/headhtml.php include/login.php include/menu.php settings/settheme.php admin.php report/print.php tests/localization.php; do
+          git diff --name-only --diff-filter=ACM -z origin/master...HEAD -- '*.php' | while IFS= read -r -d '' file; do
             php -l "$file" || exit 1
           done
       - name: Validate locale keys and theme assets

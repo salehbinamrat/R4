@@ -27,6 +27,7 @@ include('../include/config.php');
 
 // theme  
 include('../include/theme.php');
+include('../include/lang.php');
 
 $iphost = explode('!', $data[$session][1])[1];
 $userhost = explode('@|@', $data[$session][2])[1];
@@ -49,9 +50,14 @@ if ($currency == in_array($currency, $cekindo['indo'])) {
 } else {
 	$s = "s";
 }
+if ($langid === 'ar') {
+	$title = array("حالة الكرت", "المستخدم / رمز الكرت", "الباقة", "مدة الاستخدام", "استهلاك البيانات", "البيانات المتبقية", "الصلاحية", "البداية", "النهاية", "غير مسجل.", "منتهي الصلاحية.", "التاريخ", "فحص الحالة", " يوم", " ساعة", "نشط", "منتهي");
+}
+$statusUserLabel = $langid === 'ar' ? 'المستخدم' : 'User';
+$statusLabel = $langid === 'ar' ? 'الحالة' : 'Status';
 ?>
 <!DOCTYPE html>
-<html>
+<html<?= $langid === 'ar' ? ' lang="ar" dir="rtl"' : ''; ?>>
 <head>
 <title><?= $title[0] . " " . $hotspotname; ?></title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -61,6 +67,7 @@ if ($currency == in_array($currency, $cekindo['indo'])) {
 <link rel="stylesheet" type="text/css" href="../css/font-awesome/css/font-awesome.min.css" />
 <!-- Mikhmon UI -->
 <link rel="stylesheet" href="../css/mikhmon-ui.<?= $theme; ?>.min.css">
+<?php if ($langid === 'ar') { ?><link rel="stylesheet" href="../css/arabic-rtl.css"><?php } ?>
 <link rel="icon" href="../img/favicon.png" />
 <script>
 function goBack() {
@@ -71,7 +78,7 @@ function goBack() {
 </head>
 <body >
 <div class="login-box" style="padding-top: 10px;">
-<h3 class="text-center">Status Voucher<br><?= $hotspotname; ?></h3>
+<h3 class="text-center"><?= isset($langid) && $langid === 'ar' ? 'حالة الكرت' : 'Status Voucher' ?><br><?= $hotspotname; ?></h3>
 <p class="text-center" id="date1"><?= $title[11] . " : " . date("d-m-Y") . "<br>"; ?></p>
 <form autocomplete="off"class="form" method="post" action="">
 	<div class="input-group">
@@ -120,9 +127,9 @@ if (isset($_POST['nama'])) {
 	}
   
 	if ($user == "" || (substr($exp,3,1) != "/" && substr($exp,6,1) != "/")) {
-		echo "<h3 class='text-center'>User <i style='color:#008CCA;'>$name</i> $title[9]</h3>";
+		echo "<h3 class='text-center'>$statusUserLabel <i style='color:#008CCA;'>$name</i> $title[9]</h3>";
 	} elseif ($limitup == "1s" || $uptime == $limitup || $getbyteo == $limitbyte) {
-		echo "<h3 class='text-center'>User <i style='color:#008CCA;'>$name</i> $title[10]</h3>";
+		echo "<h3 class='text-center'>$statusUserLabel <i style='color:#008CCA;'>$name</i> $title[10]</h3>";
 	}
 	if ($user == "" || (substr($exp,3,1) != "/" && substr($exp,6,1) != "/")) {
 	} else {
@@ -132,7 +139,7 @@ if (isset($_POST['nama'])) {
 <div class="card-header">
     <h3>
       <i class="fa fa-user mr-1"></i>
-        User Details
+        <?= isset($langid) && $langid === 'ar' ? 'بيانات المستخدم' : 'User Details' ?>
     </h3>
   </div>
   <div class="card-body">
@@ -157,7 +164,7 @@ if (isset($_POST['nama'])) {
 	echo "	</tr>";
 	if ($limitup == "1s" || $uptime == $limitup || $getbyteo == $limitbyte) {
 		echo "	<tr>";
-		echo "		<td >Status</td>";
+		echo "		<td >$statusLabel</td>";
 		echo "		<td >$title[16]</td>";
 		echo "	</tr>";
 		echo "</table>";
@@ -165,7 +172,7 @@ if (isset($_POST['nama'])) {
 	} else {
 		echo "	<tr>";
 		echo "		<td >$title[5]</td>";
-		echo "		<td > $dataleft</td>";
+		echo "		<td > " . ($langid === "ar" && $dataleft === "Unlimited" ? "غير محدود" : $dataleft) . "</td>";
 		echo "	</tr>";
 		echo "	<tr>";
 		echo "		<td >$title[6]</td>";
@@ -176,7 +183,7 @@ if (isset($_POST['nama'])) {
 		echo "		<td >$exp</td>";
 		echo "	</tr>";
 		echo "	<tr>";
-		echo "		<td >Status</td>";
+		echo "		<td >$statusLabel</td>";
 		echo "		<td >$title[15]</td>";
 		echo "	</tr>";
 		echo "</table>";

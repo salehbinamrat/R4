@@ -24,7 +24,7 @@
 <!-- Username = Password    -->
 <?php if ($usermode == "vc") { ?>
         <tr>
-          <td font-size: 12px;>Kode Voucher</td>
+          <td font-size: 12px;><?= isset($langid) && $langid === 'ar' ? 'رمز الكرت' : 'Kode Voucher' ?></td>
         </tr>
         <tr>
           <td style="width:100%; border: 1px solid black; font-weight:bold; font-size:16px;"><?= $username; ?></td>
@@ -36,13 +36,13 @@
 <!-- Check QR  -->
 <?php if ($qr == "yes") { ?>
         <tr>
-          <td>Username</td>
+          <td><?= isset($langid) && $langid === 'ar' ? 'اسم المستخدم' : 'Username' ?></td>
         </tr>
         <tr>
           <td style="border: 1px solid black; font-weight:bold;"><?= $username; ?></td>
         </tr>
         <tr>
-          <td>Password</td>
+          <td><?= isset($langid) && $langid === 'ar' ? 'كلمة المرور' : 'Password' ?></td>
         </tr>
         <tr>
           <td style="border: 1px solid black; font-weight:bold;"><?= $password; ?></td>
@@ -50,8 +50,8 @@
 <?php 
 } else { ?>
         <tr>
-          <td style="width: 50%">Username</td>
-          <td >Password</td>
+          <td style="width: 50%"><?= isset($langid) && $langid === 'ar' ? 'اسم المستخدم' : 'Username' ?></td>
+          <td ><?= isset($langid) && $langid === 'ar' ? 'كلمة المرور' : 'Password' ?></td>
         </tr>
         <tr style="font-size: 14px;">
           <td style="border: 1px solid black; font-weight:bold;"><?= $username; ?></td>
@@ -78,7 +78,7 @@
     </tr>
     <tr>
       <!-- Note  -->
-      <td colspan="2" style="font-weight:bold; font-size:12px">Login: http://<?= $dnsname; ?></td>
+      <td colspan="2" style="font-weight:bold; font-size:12px"><?= isset($langid) && $langid === 'ar' ? 'تسجيل الدخول:' : 'Login:' ?> http://<?= $dnsname; ?></td>
 <!-- /  -->
     </tr>
 <!-- /  -->

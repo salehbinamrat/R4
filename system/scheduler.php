@@ -44,7 +44,7 @@ if ($countsch < 2) {
 };
 echo "</th>";
 ?>
-&nbsp;&nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer" title="Reload data"></i>
+&nbsp;&nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer" title="<?= isset($langid) && $langid === 'ar' ? 'إعادة تحميل البيانات' : 'Reload data' ?>"></i>
     </h3>
 </div>
 <div class="card-body">	   
@@ -56,13 +56,13 @@ echo "</th>";
   <thead>
   <tr>
   	<th></th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Name</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Start Date</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Start Time</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Interval</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Next Run</th>
-		<th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Run Count</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Comment</th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> <?= isset($langid) && $langid === 'ar' ? 'الاسم' : 'Name' ?></th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> <?= isset($langid) && $langid === 'ar' ? 'تاريخ البدء' : 'Start Date' ?></th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> <?= isset($langid) && $langid === 'ar' ? 'وقت البدء' : 'Start Time' ?></th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> <?= isset($langid) && $langid === 'ar' ? 'الفاصل الزمني' : 'Interval' ?></th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> <?= isset($langid) && $langid === 'ar' ? 'التشغيل التالي' : 'Next Run' ?></th>
+		<th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> <?= isset($langid) && $langid === 'ar' ? 'عدد مرات التشغيل' : 'Run Count' ?></th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> <?= isset($langid) && $langid === 'ar' ? 'التعليق' : 'Comment' ?></th>
   </tr>
   </thead>
   <tbody> 

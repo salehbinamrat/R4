@@ -16,6 +16,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 session_start();
+include('../include/lang.php');
 
 error_reporting(0);
 
@@ -93,7 +94,7 @@ if ($currency == in_array($currency, $cekindo['indo'])) {
 }
 ?>
 <!DOCTYPE html>
-<html>
+<html<?= isset($langid) && $langid === 'ar' ? ' lang="ar"' : ''; ?>>
 	<head>
 		<title>Voucher-<?= $hotspotname . "-" . $getuprofile . "-" . $id; ?></title>
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />

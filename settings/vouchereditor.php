@@ -100,9 +100,9 @@ textarea{
 								<div class="input-group-3">
 									<select style="padding:4.2px;"  class="group-item group-item-m" onchange="window.location.href=this.value+'&session=<?= $session; ?>';">
 	    								<option><?= ucfirst($telplate); ?></option>
-	    								<option value="./admin.php?id=editor&template=default">Default</option>
-	    								<option value="./admin.php?id=editor&template=thermal">Thermal</option>
-	    								<option value="./admin.php?id=editor&template=small">Small</option>
+	    								<option value="./admin.php?id=editor&template=default"><?= isset($langid) && $langid === 'ar' ? 'افتراضي' : 'Default' ?></option>
+	    								<option value="./admin.php?id=editor&template=thermal"><?= isset($langid) && $langid === 'ar' ? 'حراري' : 'Thermal' ?></option>
+	    								<option value="./admin.php?id=editor&template=small"><?= isset($langid) && $langid === 'ar' ? 'صغير' : 'Small' ?></option>
 	    							</select>
 	    						</div>
 								
@@ -112,9 +112,9 @@ textarea{
 	    						<div class="input-group-3">
 	    							<select style="padding:4.2px;"  class="group-item group-item-r" onchange="window.location.href=this.value+'&session=<?= $session; ?>';">
 	    								<option><?= ucfirst($telplate); ?></option>
-	    								<option value="./admin.php?id=editor&template=rdefault">Default</option>
-	    								<option value="./admin.php?id=editor&template=rthermal">Thermal</option>
-	    								<option value="./admin.php?id=editor&template=rsmall">Small</option>
+	    								<option value="./admin.php?id=editor&template=rdefault"><?= isset($langid) && $langid === 'ar' ? 'افتراضي' : 'Default' ?></option>
+	    								<option value="./admin.php?id=editor&template=rthermal"><?= isset($langid) && $langid === 'ar' ? 'حراري' : 'Thermal' ?></option>
+	    								<option value="./admin.php?id=editor&template=rsmall"><?= isset($langid) && $langid === 'ar' ? 'صغير' : 'Small' ?></option>
 	    							</select>
 	    						</div>
 								</div>
