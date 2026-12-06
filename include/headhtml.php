@@ -20,7 +20,7 @@ session_start();
 error_reporting(0);
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="<?= isset($langid) && $langid === 'ar' ? 'ar' : 'en'; ?>"<?= isset($langid) && $langid === 'ar' ? ' dir="rtl"' : ''; ?>>
 	<head>
 		<title>MIKHMON <?= $hotspotname; ?></title>
 		<meta charset="utf-8">
@@ -34,6 +34,9 @@ error_reporting(0);
 		<link rel="stylesheet" type="text/css" href="css/font-awesome/css/font-awesome.min.css" />
 		<!-- Mikhmon UI -->
 		<link rel="stylesheet" href="css/mikhmon-ui.<?= $theme; ?>.min.css">
+		<?php if (isset($langid) && $langid === 'ar') { ?>
+		<link rel="stylesheet" href="css/arabic-rtl.css">
+		<?php } ?>
 		<!-- favicon -->
 		<link rel="icon" href="./img/favicon.png" />
 		<!-- jQuery -->

@@ -29,6 +29,7 @@ $mtheme = array(
     "blue",
     "green",
     "pink",
+    "redglass",
     
 );
 $theme_color = array(
@@ -37,6 +38,7 @@ $theme_color = array(
     "#008BC9",
     "#4dbd74",
     "#e83e8c",
+    "#780e24",
 );
 
 
