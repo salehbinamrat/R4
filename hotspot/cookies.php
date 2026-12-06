@@ -44,22 +44,22 @@ if ($countcookies < 2) {
 };
 echo "</th>";
 ?>
-&nbsp;&nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer" title="Reload data"></i>
+&nbsp;&nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer" title="<?= isset($langid) && $langid === 'ar' ? 'إعادة تحميل البيانات' : 'Reload data' ?>"></i>
     </h3>
 </div>
 <div class="card-body">	   
 <div class="w-6">
-    <input id="filterTable" type="text" class="form-control" placeholder="Search..">
+    <input id="filterTable" type="text" class="form-control" placeholder="<?= isset($langid) && $langid === 'ar' ? 'بحث...' : 'Search..' ?>">
   </div>
 <div class="overflow box-bordered mr-t-10" style="max-height: 75vh">   	   
 <table id="dataTable" class="table table-bordered table-hover text-nowrap">
   <thead>
   <tr>
   	<th></th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> User</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> MAC Address</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Domain</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Expires In</th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> User</th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> MAC Address</th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> Domain</th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> Expires In</th>
   </tr>
   </thead>
   <tbody> 

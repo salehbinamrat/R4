@@ -85,15 +85,15 @@ if (!isset($_SESSION["mikhmon"])) {
   <thead>
   <tr>
     <th></th>
-    <th>Server</th>
-    <th>User</th>
-    <th>Address</th>
-    <th>Mac Address</th>
-    <th class="text-right">Uptime</th>
-    <th class="text-right">Bytes In</th>
-    <th class="text-right">Bytes Out</th>
-    <th class="text-right">Time Left</th>
-    <th>Login By</th>
+    <th><?= isset($langid) && $langid === 'ar' ? 'الخادم' : 'Server' ?></th>
+    <th><?= isset($langid) && $langid === 'ar' ? 'المستخدم' : 'User' ?></th>
+    <th><?= isset($langid) && $langid === 'ar' ? 'عنوان IP' : 'Address' ?></th>
+    <th><?= isset($langid) && $langid === 'ar' ? 'عنوان MAC' : 'Mac Address' ?></th>
+    <th class="text-right"><?= isset($langid) && $langid === 'ar' ? 'مدة الاستخدام' : 'Uptime' ?></th>
+    <th class="text-right"><?= isset($langid) && $langid === 'ar' ? 'البيانات الواردة' : 'Bytes In' ?></th>
+    <th class="text-right"><?= isset($langid) && $langid === 'ar' ? 'البيانات الصادرة' : 'Bytes Out' ?></th>
+    <th class="text-right"><?= isset($langid) && $langid === 'ar' ? 'الوقت المتبقي' : 'Time Left' ?></th>
+    <th><?= isset($langid) && $langid === 'ar' ? 'طريقة الدخول' : 'Login By' ?></th>
     <th><?= $_comment ?></th>
   </tr>
   </thead>

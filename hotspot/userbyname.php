@@ -306,7 +306,7 @@ include('./voucher/printbt.php');
     <button type="submit" name="save" class="btn bg-primary" > <i class="fa fa-save"></i> <?= $_save ?></button>
     <div class="btn bg-danger"  onclick="if(confirm('Are you sure to delete username (<?= $uname; ?>)?')){loadpage('./?remove-hotspot-user=<?= $uid; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $uname; ?>'><i class='fa fa-minus-square'></i> <?= $_remove ?></div>
     <a class="btn bg-secondary"  title="Print" href="javascript:window.open('./voucher/print.php?user=<?= $usermode . "-" . $uname; ?>&qr=no&session=<?= $session; ?>','_blank','width=310,height=450').print();"> <i class="fa fa-print"></i> <?= $_print ?></a>
-    <a class="btn bg-info"  title="Print QR" href="javascript:window.open('./voucher/print.php?user=<?= $usermode . "-" . $uname; ?>&qr=yes&session=<?= $session; ?>','_blank','width=310,height=450').print();"> <i class="fa fa-qrcode"></i> <?= $_print_qr ?></a>
+    <a class="btn bg-info"  title="<?= isset($langid) && $langid === 'ar' ? 'طباعة رمز QR' : 'Print QR' ?>" href="javascript:window.open('./voucher/print.php?user=<?= $usermode . "-" . $uname; ?>&qr=yes&session=<?= $session; ?>','_blank','width=310,height=450').print();"> <i class="fa fa-qrcode"></i> <?= $_print_qr ?></a>
     <?php if ($utimelimit == "1s") {
       echo '<a class="btn bg-info"  href="./?reset-hotspot-user=' . $uid . '&session=' . $session . '"> <i class="fa fa-retweet"></i> Reset</a>';
     } ?>
@@ -316,7 +316,7 @@ include('./voucher/printbt.php');
   </div>
 <table class="table">
   <tr>
-    <td class="align-middle">Enabled</td>
+    <td class="align-middle"><?= isset($langid) && $langid === 'ar' ? 'مفعّل' : 'Enabled' ?></td>
     <td>
 			<select class="form-control" name="disabled" required="1">
 				<option value="<?= $ueduser; ?>"><?php if ($ueduser == "true") {
@@ -330,7 +330,7 @@ include('./voucher/printbt.php');
     </td>
   </tr>
   <tr>
-    <td class="align-middle">Server</td>
+    <td class="align-middle"><?= isset($langid) && $langid === 'ar' ? 'الخادم' : 'Server' ?></td>
     <td>
 			<select class="form-control" name="server" required="1">
 				<option><?php if ($userver == "") {
@@ -358,7 +358,7 @@ include('./voucher/printbt.php');
     </div>
           <div class="input-group-1 col-box-2">
 <div class="group-item group-item-r pd-2p5 text-center">
-  <input title="Show/Hide Password" type="checkbox" onclick="PassUser()">
+  <input title="<?= isset($langid) && $langid === 'ar' ? 'إظهار أو إخفاء كلمة المرور' : 'Show/Hide Password' ?>" type="checkbox" onclick="PassUser()">
 </div>
           </div>
   </div>
@@ -377,16 +377,16 @@ include('./voucher/printbt.php');
 		</td>
 	</tr>
   <tr>
-    <td class="align-middle">Mac Address</td><td><input class="form-control" type="text" value="<?= $umac; ?>"></td>
+    <td class="align-middle"><?= isset($langid) && $langid === 'ar' ? 'عنوان MAC' : 'Mac Address' ?></td><td><input class="form-control" type="text" value="<?= $umac; ?>"></td>
   </tr>
   <tr>
-    <td class="align-middle">Uptime</td><td><input class="form-control" type="text" value="<?php if ($uuptime == 0) {
+    <td class="align-middle"><?= isset($langid) && $langid === 'ar' ? 'مدة الاستخدام' : 'Uptime' ?></td><td><input class="form-control" type="text" value="<?php if ($uuptime == 0) {
       } else {
         echo $uuptime;
       } ?>" disabled></td>
   </tr>
   <tr>
-    <td class="align-middle">Bytes  In / Out</td><td><input class="form-control" type="text" value="<?php if ($ubytesout == 0) {
+    <td class="align-middle"><?= isset($langid) && $langid === 'ar' ? 'البيانات الواردة / الصادرة' : 'Bytes  In / Out' ?></td><td><input class="form-control" type="text" value="<?php if ($ubytesout == 0) {
     } else {
       echo formatBytes($ubytesin, 2);
     } ?> / <?php if ($ubytesout == 0) {
@@ -414,11 +414,11 @@ include('./voucher/printbt.php');
     </td>
   </tr>
   <tr>
-    <td class="align-middle"><?= $_tcomment ?></td><td><input class="form-control" type="text" id="comment" autocomplete="off" name="comment" title="No special characters" value="<?= $ucomment; ?>" <?= $commt ?>><input type="hidden" name="h_comment" value="<?= $ucomment ?>"></td>
+    <td class="align-middle"><?= $_tcomment ?></td><td><input class="form-control" type="text" id="comment" autocomplete="off" name="comment" title="<?= isset($langid) && $langid === 'ar' ? 'لا تستخدم رموزًا خاصة' : 'No special characters' ?>" value="<?= $ucomment; ?>" <?= $commt ?>><input type="hidden" name="h_comment" value="<?= $ucomment ?>"></td>
   </tr>
   <tr>
   <tr <?=$display?>>
-    <td class="align-middle"><?= $_tcomment2 ?></td><td><input class="form-control" type="<?= $comment2t ;?>" id="comment2" autocomplete="off" name="comment2" title="No special characters" value="<?= $ucomment2; ?>"></td>
+    <td class="align-middle"><?= $_tcomment2 ?></td><td><input class="form-control" type="<?= $comment2t ;?>" id="comment2" autocomplete="off" name="comment2" title="<?= isset($langid) && $langid === 'ar' ? 'لا تستخدم رموزًا خاصة' : 'No special characters' ?>" value="<?= $ucomment2; ?>"></td>
   </tr>
   <tr>
     <td class="align-middle"><?= $_price ?></td><td><input class="form-control" id="price" type="text" value="<?php if ($getprice == 0) {

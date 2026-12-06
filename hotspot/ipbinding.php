@@ -48,7 +48,7 @@ if ($countbinding < 2) {
 </div>
 <div class="card-body">	   
 <div class="w-6">
-    <input id="filterTable" type="text" class="form-control" placeholder="Search..">
+    <input id="filterTable" type="text" class="form-control" placeholder="<?= isset($langid) && $langid === 'ar' ? 'بحث...' : 'Search..' ?>">
   </div>
 <div class="overflow box-bordered mr-t-10" style="max-height: 75vh">  	   
 <table id="dataTable" class="table table-bordered table-hover text-nowrap"> 
@@ -56,11 +56,11 @@ if ($countbinding < 2) {
   <tr>
     <th></th>
     <th></th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> <?= $_name ?></th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> MAC Address</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Address</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> To Address</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Server</th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> <?= $_name ?></th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> MAC Address</th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> Address</th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> To Address</th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> Server</th>
   </tr>
   </thead>
   <tbody> 
@@ -110,19 +110,19 @@ for ($i = 0; $i < $TotalReg; $i++) {
 </div>
 <div class="modal-window" id="help" aria-hidden="true">
   <div>
-  	<header><h1>Help</h1></header>
+  	<header><h1><?= isset($langid) && $langid === 'ar' ? 'المساعدة' : 'Help' ?></h1></header>
   	<a style="font-weight:bold;" href="#" title="Close" class="modal-close">X</a>
 	<p> 
 		    <?php if ($currency == in_array($currency, $cekindo['indo'])) { ?>
 		      <ul>
-		        <li>Masuk ke menu Hosts.</li>
-		        <li>Klik IP Address yang ingin di binding.</li>
+		        <li><?= isset($langid) && $langid === 'ar' ? 'انتقل إلى قائمة الأجهزة المضيفة.' : 'Masuk ke menu Hosts.' ?></li>
+		        <li><?= isset($langid) && $langid === 'ar' ? 'اضغط عنوان IP الذي تريد ربطه.' : 'Klik IP Address yang ingin di binding.' ?></li>
 		      </ul>
 		    <?php 
 				} else { ?>
 		      <ul>
-		        <li>Go to Hosts menu.</li>
-		        <li>Click the IP Address that you want to binding.</li>
+		        <li><?= isset($langid) && $langid === 'ar' ? 'انتقل إلى قائمة الأجهزة المضيفة.' : 'Go to Hosts menu.' ?></li>
+		        <li><?= isset($langid) && $langid === 'ar' ? 'اضغط عنوان IP الذي تريد ربطه.' : 'Click the IP Address that you want to binding.' ?></li>
 		      </ul>
 		    <?php 
 				} ?>

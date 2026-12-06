@@ -147,7 +147,7 @@ if (!isset($_SESSION["mikhmon"])) {
     <td class="align-middle"><?= $_name ?></td><td><input class="form-control" type="text" onchange="remSpace();" autocomplete="off" name="name" value="" required="1" autofocus></td>
   </tr>
   <tr>
-    <td class="align-middle">Address Pool</td>
+    <td class="align-middle"><?= isset($langid) && $langid === 'ar' ? 'مجموعة عناوين IP' : 'Address Pool' ?></td>
     <td>
     <select class="form-control " name="ppool">
       <option>none</option>
@@ -161,10 +161,10 @@ if (!isset($_SESSION["mikhmon"])) {
     </td>
   </tr>
   <tr>
-    <td class="align-middle">Shared Users</td><td><input class="form-control" type="text" size="4" autocomplete="off" name="sharedusers" value="1" required="1"></td>
+    <td class="align-middle"><?= isset($langid) && $langid === 'ar' ? 'المستخدمون المشتركون' : 'Shared Users' ?></td><td><input class="form-control" type="text" size="4" autocomplete="off" name="sharedusers" value="1" required="1"></td>
   </tr>
   <tr>
-    <td class="align-middle">Rate limit [up/down]</td><td><input class="form-control" type="text" name="ratelimit" autocomplete="off" value="" placeholder="Example : 512k/1M" ></td>
+    <td class="align-middle">Rate limit [up/down]</td><td><input class="form-control" type="text" name="ratelimit" autocomplete="off" value="" placeholder="<?= isset($langid) && $langid === 'ar' ? 'مثال: 512k/1M' : 'Example : 512k/1M' ?>" ></td>
   </tr>
   <tr>
     <td class="align-middle"><?= $_expired_mode ?></td><td>
@@ -199,7 +199,7 @@ if (!isset($_SESSION["mikhmon"])) {
     </td>
   </tr>
   <tr>
-    <td class="align-middle">Parent Queue</td>
+    <td class="align-middle"><?= isset($langid) && $langid === 'ar' ? 'الطابور الرئيسي' : 'Parent Queue' ?></td>
     <td>
     <select class="form-control " name="parent">
       <option>none</option>

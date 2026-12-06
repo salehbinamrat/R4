@@ -84,9 +84,9 @@ if (!isset($_SESSION["mikhmon"])) {
         if ($counttuser == 0) {
           echo "<script>window.location='./?hotspot=users&profile=all&session=" . $session . "</script>";
         } ?>
-         &nbsp; | &nbsp; <a href="./?hotspot-user=add&session=<?= $session; ?>" title="Add User"><i class="fa fa-user-plus"></i> <?= $_add ?></a>
-        &nbsp; | &nbsp; <a href="./?hotspot-user=generate&session=<?= $session; ?>" title="Generate User"><i class="fa fa-users"></i> <?= $_generate ?></a>
-         &nbsp; | &nbsp; <a href="<?= str_replace("=users", "=export-users", $url); ?>&export=script" title="Download User List as Mikrotik Script"><i class="fa fa-download"></i> Script</a>&nbsp; | &nbsp; <a href="<?= str_replace("=users", "=export-users", $url); ?>&export=csv" title="Download User List as CSV"><i class="fa fa-download"></i> CSV</a>
+         &nbsp; | &nbsp; <a href="./?hotspot-user=add&session=<?= $session; ?>" title="<?= isset($langid) && $langid === 'ar' ? 'إضافة مستخدم' : 'Add User' ?>"><i class="fa fa-user-plus"></i> <?= $_add ?></a>
+        &nbsp; | &nbsp; <a href="./?hotspot-user=generate&session=<?= $session; ?>" title="<?= isset($langid) && $langid === 'ar' ? 'توليد المستخدمين' : 'Generate User' ?>"><i class="fa fa-users"></i> <?= $_generate ?></a>
+         &nbsp; | &nbsp; <a href="<?= str_replace("=users", "=export-users", $url); ?>&export=script" title="<?= isset($langid) && $langid === 'ar' ? 'تنزيل قائمة المستخدمين كسكربت MikroTik' : 'Download User List as Mikrotik Script' ?>"><i class="fa fa-download"></i> Script</a>&nbsp; | &nbsp; <a href="<?= str_replace("=users", "=export-users", $url); ?>&export=csv" title="<?= isset($langid) && $langid === 'ar' ? 'تنزيل قائمة المستخدمين بصيغة CSV' : 'Download User List as CSV' ?>"><i class="fa fa-download"></i> CSV</a>
         </span>  &nbsp;
         <small id="loader" style="display: none;" ><i><i class='fa fa-circle-o-notch fa-spin'></i> <?= $_processing ?> </i></small>
     </h3>
@@ -100,7 +100,7 @@ if (!isset($_SESSION["mikhmon"])) {
       <input id="filterTable" type="text" style="padding:5.8px;" class="group-item group-item-l" placeholder="<?= $_search ?>">
     </div>
     <div class="input-group-4 col-box-4">
-      <select style="padding:5px;" class="group-item group-item-m" onchange="location = this.value; loader()" title="Filter by Profile">
+      <select style="padding:5px;" class="group-item group-item-m" onchange="location = this.value; loader()" title="<?= isset($langid) && $langid === 'ar' ? 'تصفية حسب الباقة' : 'Filter by Profile' ?>">
         <option><?= $_profile ?> </option>
         <option value="./?hotspot=users&profile=all&session=<?= $session; ?>"><?= $_show_all ?></option>
       <?php
@@ -147,7 +147,7 @@ if (!isset($_SESSION["mikhmon"])) {
     <?php if ($comm != "") { ?>
   <button class="btn bg-red" onclick="if(confirm('Are you sure to delete username by comment (<?= $comm; ?>)?')){loadpage('./?remove-hotspot-user-by-comment=<?= $comm; ?>&session=<?= $session; ?>');loader();}else{}" title="Remove user by comment <?= $comm; ?>">  <i class="fa fa-trash"></i> <?= $_by_comment ?></button>
     <?php ; }else if ($exp == "1"){ ?>
-  <button class="btn bg-red" onclick="if(confirm('Are you sure to delete users?')){loadpage('./?remove-hotspot-user-expired=1&session=<?= $session; ?>');loader();}else{}" title="Remove user expired">  <i class="fa fa-trash"></i> Expired Users</button>
+  <button class="btn bg-red" onclick="if(confirm('Are you sure to delete users?')){loadpage('./?remove-hotspot-user-expired=1&session=<?= $session; ?>');loader();}else{}" title="<?= isset($langid) && $langid === 'ar' ? 'إزالة المستخدم المنتهي' : 'Remove user expired' ?>">  <i class="fa fa-trash"></i> Expired Users</button>
       <?php } ?>
   <script>
     function printV(a,b){
@@ -176,15 +176,15 @@ if (!isset($_SESSION["mikhmon"])) {
   <thead>
   <tr>
     <th style="min-width:50px;" class="align-middle text-center" id="cuser"><?= $counttuser; ?></th>
-    <th style="min-width:50px;" class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Server</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> <?= $_name ?></th>
-    <th>Print</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> <?= $_profile ?></th>
-	  <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Mac Address</th>
-    <th class="text-right align-middle pointer" title="Click to sort"><i class="fa fa-sort"></i> <?= $_uptime_user ?></th>
-    <th class="text-right align-middle pointer" title="Click to sort"><i class="fa fa-sort"></i> Bytes In</th>
-    <th class="text-right align-middle pointer" title="Click to sort"><i class="fa fa-sort"></i> Bytes Out</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> <?= $_comment ?></th>
+    <th style="min-width:50px;" class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> Server</th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> <?= $_name ?></th>
+    <th><?= isset($langid) && $langid === 'ar' ? 'طباعة' : 'Print' ?></th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> <?= $_profile ?></th>
+	  <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> Mac Address</th>
+    <th class="text-right align-middle pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> <?= $_uptime_user ?></th>
+    <th class="text-right align-middle pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> Bytes In</th>
+    <th class="text-right align-middle pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> Bytes Out</th>
+    <th class="pointer" title="<?= isset($langid) && $langid === 'ar' ? 'اضغط للترتيب' : 'Click to sort' ?>"><i class="fa fa-sort"></i> <?= $_comment ?></th>
     </tr>
   </thead>
   <tbody id="tbody">

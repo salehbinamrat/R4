@@ -168,14 +168,14 @@ $getquickprint = $API->comm("/system/script/print", array("?.id" => "$qpid"));
 	echo "<a class='btn bg-warning' href='./?hotspot=quick-print&session=".$session."'> <i class='fa fa-close'></i> ".$_close."</a>";
 } ?>
 
-    <button type="submit" name="save" onclick="loader()" class="btn bg-primary" title="Generate User"> <i class="fa fa-save"></i> <?= $_save ?></button>
+    <button type="submit" name="save" onclick="loader()" class="btn bg-primary" title="<?= isset($langid) && $langid === 'ar' ? 'توليد المستخدمين' : 'Generate User' ?>"> <i class="fa fa-save"></i> <?= $_save ?></button>
 </div>
 <table class="table">
   <tr>
     <td class="align-middle"><?= $_name ?></td><td><div><input class="form-control " type="text" name="name" value="<?= $package ?>" required="1"></div></td>
   </tr>
   <tr>
-    <td class="align-middle">Server</td>
+    <td class="align-middle"><?= isset($langid) && $langid === 'ar' ? 'الخادم' : 'Server' ?></td>
     <td>
 		<select class="form-control " name="server" required="1">
 			<?php if(isset($qid)){echo '<option>'. $server .'</option>';}else{echo '<option>all</option>';} ?>
@@ -265,7 +265,7 @@ $getquickprint = $API->comm("/system/script/print", array("?.id" => "$qpid"));
     </td>
   </tr>
 	<tr>
-    <td class="align-middle"><?= $_comment ?></td><td><input class="form-control " type="text" title="No special characters" id="comment" autocomplete="off" name="adcomment" value="<?= $comment ?>"></td>
+    <td class="align-middle"><?= $_comment ?></td><td><input class="form-control " type="text" title="<?= isset($langid) && $langid === 'ar' ? 'لا تستخدم رموزًا خاصة' : 'No special characters' ?>" id="comment" autocomplete="off" name="adcomment" value="<?= $comment ?>"></td>
   </tr>
    <tr >
     <td  colspan="4" class="align-middle w-12"  id="GetValidPrice">
@@ -292,7 +292,7 @@ $getquickprint = $API->comm("/system/script/print", array("?.id" => "$qpid"));
                     <tr>
 										<th></th>	
                     <th><?= $_package ?></th>
-                    <th>Server</th>
+                    <th><?= isset($langid) && $langid === 'ar' ? 'الخادم' : 'Server' ?></th>
                     <th><?= $_user_mode ?></th>
                     <th><?= $_user_length ?></th>
                     <th><?= $_prefix ?></th>

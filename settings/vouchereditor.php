@@ -88,14 +88,14 @@ textarea{
 							<td>
 							<div class="row">
 								<div class="col-4 col-box-12">
-								<button type="submit" title="Save template" class="btn bg-primary" name="save"><i class="fa fa-save"></i> <?= $_save ?></button>
-								<a class="btn bg-green" href="<?= $popup?>" title="View voucher with Logo"><i class="fa fa-image"></i> </a>
-								<a class="btn bg-green" href="<?= $popupQR?>" title="View voucher with  QR"><i class="fa fa-qrcode"></i> </a>
+								<button type="submit" title="<?= isset($langid) && $langid === 'ar' ? 'حفظ القالب' : 'Save template' ?>" class="btn bg-primary" name="save"><i class="fa fa-save"></i> <?= $_save ?></button>
+								<a class="btn bg-green" href="<?= $popup?>" title="<?= isset($langid) && $langid === 'ar' ? 'عرض الكرت مع الشعار' : 'View voucher with Logo' ?>"><i class="fa fa-image"></i> </a>
+								<a class="btn bg-green" href="<?= $popupQR?>" title="<?= isset($langid) && $langid === 'ar' ? 'عرض الكرت مع رمز QR' : 'View voucher with  QR' ?>"><i class="fa fa-qrcode"></i> </a>
 								</div>
 								<div class="col-8 pd-t-5 pd-b-5 col-box-12">
 								<div class="input-group">
             					<div class="input-group-3">
-            						<div class="group-item group-item-l pd-2p5 text-center">Template</div>
+            						<div class="group-item group-item-l pd-2p5 text-center"><?= isset($langid) && $langid === 'ar' ? 'القالب' : 'Template' ?></div>
             					</div>
 								<div class="input-group-3">
 									<select style="padding:4.2px;"  class="group-item group-item-m" onchange="window.location.href=this.value+'&session=<?= $session; ?>';">
@@ -107,7 +107,7 @@ textarea{
 	    						</div>
 								
 								<div class="input-group-3">
-            						<div class="group-item group-item-m pd-2p5 text-center">Reset</div>
+            						<div class="group-item group-item-m pd-2p5 text-center"><?= isset($langid) && $langid === 'ar' ? 'إعادة ضبط' : 'Reset' ?></div>
             					</div>
 	    						<div class="input-group-3">
 	    							<select style="padding:4.2px;"  class="group-item group-item-r" onchange="window.location.href=this.value+'&session=<?= $session; ?>';">
@@ -145,7 +145,7 @@ textarea{
 		<div class="col-3">
 			<div class="card">
 				<div class="card-header">
-					<h3>Variable</h3>
+					<h3><?= isset($langid) && $langid === 'ar' ? 'المتغيرات' : 'Variable' ?></h3>
 				</div>
 			<div class="card-body">
 				<textarea id="var" class="bg-dark" readonly rows=39 style="width:100%" disabled>

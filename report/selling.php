@@ -234,11 +234,11 @@ $(document).ready(function(){
 		<div style="padding-bottom: 5px; padding-top: 5px;">
 		  <input id="filterTable" type="text" class="form-control" style="float:left; margin-top: 6px; max-width: 150px;" placeholder="<?= $_search ?>">&nbsp;
 		  <button name="help" class="btn bg-primary" onclick="location.href='#help';" title="Help"><i class="fa fa-question"></i> <?= $_help ?></button>
-		  <button class="btn bg-primary" onclick="exportTableToCSV('report-mikhmon-<?= $filedownload . $fprefix; ?>.csv')" title="Download selling report"><i class="fa fa-download"></i> CSV</button>
-			<button class="btn bg-primary" onclick="location.href='./?report=selling&session=<?= $session; ?>';" title="Reload all data"><i class="fa fa-search"></i> <?= $_all ?></button>
+		  <button class="btn bg-primary" onclick="exportTableToCSV('report-mikhmon-<?= $filedownload . $fprefix; ?>.csv')" title="<?= isset($langid) && $langid === 'ar' ? 'تنزيل تقرير المبيعات' : 'Download selling report' ?>"><i class="fa fa-download"></i> CSV</button>
+			<button class="btn bg-primary" onclick="location.href='./?report=selling&session=<?= $session; ?>';" title="<?= isset($langid) && $langid === 'ar' ? 'إعادة تحميل جميع البيانات' : 'Reload all data' ?>"><i class="fa fa-search"></i> <?= $_all ?></button>
 			<?php if(!empty($idbl)){echo '<button name="resume" id="openResume" class="btn bg-primary"title="Resume Report"><i class="fa fa-area-chart"></i> '.$_resume.'</button>';}else{
 				echo '<a class="btn bg-primary" href="./?report=selling&idbl='.$idbl2.'&session='.$session.'" title="Show '.ucfirst(substr($idbl2,0,3).' '.substr($idbl2,3,5)).'"><i class="fa fa-search"></i> '.ucfirst(substr($idbl2,0,3).' '.substr($idbl2,3,5)).'</a>';}?>
-		  <button name="print" class="btn bg-primary" onclick="window.open('./report/print.php?<?= explode("?report=selling&",$url)[1] ?>','_blank');" title="Print"><i class="fa fa-print"></i> <?= $_print ?></button>
+		  <button name="print" class="btn bg-primary" onclick="window.open('./report/print.php?<?= explode("?report=selling&",$url)[1] ?>','_blank');" title="<?= isset($langid) && $langid === 'ar' ? 'طباعة' : 'Print' ?>"><i class="fa fa-print"></i> <?= $_print ?></button>
 		  <button style="display: <?= $shd; ?>;" name="remdata" class="btn bg-danger" onclick="location.href='#remdata';" title="Delete Data <?= $filedownload; ?>"><i class="fa fa-trash"></i> <?= $_delete_data.' '. $filedownload; ?></button>
 		  <button  id="remSelected" style="display: none;" class="btn bg-red" onclick="MikhmonRemoveReportSelected()"><i class="fa fa-trash"></i> <span id="selected"></span> <?= $_selected ?></button>
 		</div>
@@ -266,7 +266,7 @@ $(document).ready(function(){
     		</select>
 			</div>
 			<div class="input-group-2 col-box-4">
-			<select style="padding:5px;" class="group-item group-item-md" title="Month" id="M">
+			<select style="padding:5px;" class="group-item group-item-md" title="<?= isset($langid) && $langid === 'ar' ? 'الشهر' : 'Month' ?>" id="M">
         			<?php
 										$idbls = array(1 => "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec");
 										$idblf = array(1 => "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December");
@@ -289,7 +289,7 @@ $(document).ready(function(){
     		</select>
 			</div>
 			<div class="input-group-2 col-box-3">
-			<select style="padding:5px;" class="group-item group-item-md" title="Year" id="Y">
+			<select style="padding:5px;" class="group-item group-item-md" title="<?= isset($langid) && $langid === 'ar' ? 'السنة' : 'Year' ?>" id="Y">
         			<?php
 										$year = explode("/", $idhr)[2];
 										$year1 = substr($idbl, 3, 4);
@@ -432,14 +432,14 @@ $(document).ready(function(){
 <div class="modal-window" id="remdata" aria-hidden="true">
   <div>
   	<header><h1><?= $_confirm ?></h1></header>
-  	<a style="font-weight:bold;" href="#" title="Close" class="modal-close">X</a>
+  	<a style="font-weight:bold;" href="#" title="<?= isset($langid) && $langid === 'ar' ? 'إغلاق' : 'Close' ?>" class="modal-close">X</a>
 	<p>
 			<?= $_delete_report ?>
 	</p>
 	<form autocomplete="off" method="post" action="">
 	<center>
-	<button type="submit" name="remdata" title="Yes" class="btn bg-primary">Yes</button>&nbsp;
-	<a class="btn bg-secondary" href="#" title="Close" class="modal-close">No</a>
+	<button type="submit" name="remdata" title="Yes" class="btn bg-primary"><?= isset($langid) && $langid === 'ar' ? 'نعم' : 'Yes' ?></button>&nbsp;
+	<a class="btn bg-secondary" href="#" title="<?= isset($langid) && $langid === 'ar' ? 'إغلاق' : 'Close' ?>" class="modal-close"><?= isset($langid) && $langid === 'ar' ? 'لا' : 'No' ?></a>
 	</center>
 	</form>
   </div>
@@ -447,7 +447,7 @@ $(document).ready(function(){
 <div class="modal-window" id="help" aria-hidden="true">
   <div>
   	<header><h1><?= $_help ?></h1></header>
-  	<a style="font-weight:bold;" href="#" title="Close" class="modal-close">X</a>
+  	<a style="font-weight:bold;" href="#" title="<?= isset($langid) && $langid === 'ar' ? 'إغلاق' : 'Close' ?>" class="modal-close">X</a>
 	<p>
 			<?= $_help_report ?>
 	</p>

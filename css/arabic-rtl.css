@@ -1,0 +1,10 @@
+/* Arabic typography and reading order only; keep sidebar geometry and event handlers unchanged. */
+html[dir="rtl"] body {font-family: Tahoma, Arial, sans-serif; text-align:right;}
+html[dir="rtl"] .sidenav a, html[dir="rtl"] .dropdown-btn {text-align:right;}
+html[dir="rtl"] .sidenav i {margin-left:4px;}
+html[dir="rtl"] input[type="password"], html[dir="rtl"] input[type="number"], html[dir="rtl"] input[type="url"], html[dir="rtl"] input[type="email"], html[dir="rtl"] #_username, html[dir="rtl"] .CodeMirror {direction:ltr;}
+html[dir="rtl"] .CodeMirror {text-align:left;}
+html[dir="rtl"] .navbar {direction:ltr;}
+html[dir="rtl"] .navbar select {direction:rtl;}
+html[dir="rtl"] .table {direction:rtl;}
+html[dir="rtl"] .chart {direction:ltr;}

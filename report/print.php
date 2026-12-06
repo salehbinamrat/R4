@@ -149,7 +149,7 @@ if (!isset($_SESSION["mikhmon"])) {
 }
 ?>
 <!DOCTYPE html>
-<html>
+<html<?= isset($langid) && $langid === 'ar' ? ' lang="ar" dir="rtl"' : ''; ?>>
 	<head>
 		<title>.:: MIKHMON <?= $hotspotname; ?> ::.</title>
 		<meta charset="utf-8">
