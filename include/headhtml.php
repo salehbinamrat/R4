@@ -20,7 +20,7 @@ session_start();
 error_reporting(0);
 ?>
 <!DOCTYPE html>
-<html lang="<?= isset($langid) && $langid === 'ar' ? 'ar' : 'en'; ?>"<?= isset($langid) && $langid === 'ar' ? ' dir="rtl"' : ''; ?>>
+<html<?= isset($langid) && $langid === 'ar' ? ' lang="ar" dir="rtl"' : ''; ?>>
 	<head>
 		<title>MIKHMON <?= $hotspotname; ?></title>
 		<meta charset="utf-8">

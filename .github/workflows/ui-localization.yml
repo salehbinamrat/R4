@@ -1,0 +1,23 @@
+name: UI Localization Checks
+on:
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  localization:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify PHP syntax of localization changes
+        run: |
+          php -v
+          for file in lang/ar.php lang/isocodelang.php include/lang.php include/theme.php include/headhtml.php include/login.php include/menu.php settings/settheme.php admin.php report/print.php tests/localization.php; do
+            php -l "$file" || exit 1
+          done
+      - name: Validate locale keys and theme assets
+        run: php tests/localization.php
+      - name: Verify theme script syntax
+        run: |
+          node --check js/mikhmon-ui.redglass.min.js
+          node --check js/highcharts/themes/hc.redglass.js
