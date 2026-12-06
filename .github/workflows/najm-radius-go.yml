@@ -1,0 +1,68 @@
+name: Najm Radius Go
+on:
+  push:
+    branches: ['modern/**']
+  pull_request:
+    branches: [master]
+    paths: ['modern/**', '.github/workflows/najm-radius-go.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  legacy-and-linux:
+    name: Legacy preservation / Linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check legacy changes
+        run: |
+          git diff --exit-code 0743da95b6ab686c6510855c2ba629436a88c10d HEAD -- . ':(exclude)modern/**' ':(exclude).github/workflows/najm-radius-go.yml'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - name: Test
+        working-directory: modern
+        run: |
+          go vet ./...
+          go test -race ./...
+          go build ./cmd/najm-radius
+  windows-core:
+    name: Windows Core
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: modern
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - run: go vet ./...
+      - run: go test ./...
+  windows-release:
+    name: Windows Release
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: modern
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - name: Test before build
+        run: go test ./...
+      - name: Build verification only (not production packaging)
+        shell: pwsh
+        run: |
+          $env:CGO_ENABLED = '0'
+          foreach ($arch in @('386', 'amd64')) {
+            $env:GOARCH = $arch
+            go build -trimpath -o "najm-radius-$arch.exe" ./cmd/najm-radius
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
