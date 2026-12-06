@@ -101,7 +101,7 @@ if (!isset($_SESSION["mikhmon"])) {
 
 <table class="table">
   <tr>
-    <td class="align-middle" >Server</td>
+    <td class="align-middle" ><?= isset($langid) && $langid === 'ar' ? 'الخادم' : 'Server' ?></td>
     <td>
 			<select class="form-control" name="server" required="1">
 				<option>all</option>
@@ -124,7 +124,7 @@ if (!isset($_SESSION["mikhmon"])) {
           </div>
             <div class="input-group-1 col-box-2">
               <div class="group-item group-item-r pd-2p5 text-center">
-              <input title="Show/Hide Password" type="checkbox" onclick="PassUser()">
+              <input title="<?= isset($langid) && $langid === 'ar' ? 'إظهار أو إخفاء كلمة المرور' : 'Show/Hide Password' ?>" type="checkbox" onclick="PassUser()">
             </div>
             </div>
         </div>
@@ -160,7 +160,7 @@ if (!isset($_SESSION["mikhmon"])) {
     </td>
   </tr>
   <tr>
-    <td class="align-middle"><?= $_comment ?></td><td><input class="form-control" type="text" title="No special characters" id="comment" autocomplete="off" name="comment" value=""></td>
+    <td class="align-middle"><?= $_comment ?></td><td><input class="form-control" type="text" title="<?= isset($langid) && $langid === 'ar' ? 'لا تستخدم رموزًا خاصة' : 'No special characters' ?>" id="comment" autocomplete="off" name="comment" value=""></td>
   </tr>
   <tr >
     <td  colspan="4" class="align-middle"  id="GetValidPrice"></td>

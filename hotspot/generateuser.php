@@ -313,17 +313,17 @@ date_default_timezone_set($_SESSION['timezone']);
 } else {
 	echo $uprofile;
 } ?>&session=<?= $session; ?>"> <i class="fa fa-users"></i> <?= $_user_list ?></a>
-    <button type="submit" name="save" onclick="loader()" class="btn bg-primary" title="Generate User"> <i class="fa fa-save"></i> <?= $_generate ?></button>
-    <a class="btn bg-secondary" title="Print Default" href="./voucher/print.php?id=<?= $urlprint; ?>&qr=no&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> <?= $_print ?></a>
-    <a class="btn bg-danger" title="Print QR" href="./voucher/print.php?id=<?= $urlprint; ?>&qr=yes&session=<?= $session; ?>" target="_blank"> <i class="fa fa-qrcode"></i> <?= $_print_qr ?></a>
-    <a class="btn bg-info" title="Print Small" href="./voucher/print.php?id=<?= $urlprint; ?>&small=yes&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> <?= $_print_small ?></a>
+    <button type="submit" name="save" onclick="loader()" class="btn bg-primary" title="<?= isset($langid) && $langid === 'ar' ? 'توليد المستخدمين' : 'Generate User' ?>"> <i class="fa fa-save"></i> <?= $_generate ?></button>
+    <a class="btn bg-secondary" title="<?= isset($langid) && $langid === 'ar' ? 'طباعة افتراضية' : 'Print Default' ?>" href="./voucher/print.php?id=<?= $urlprint; ?>&qr=no&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> <?= $_print ?></a>
+    <a class="btn bg-danger" title="<?= isset($langid) && $langid === 'ar' ? 'طباعة رمز QR' : 'Print QR' ?>" href="./voucher/print.php?id=<?= $urlprint; ?>&qr=yes&session=<?= $session; ?>" target="_blank"> <i class="fa fa-qrcode"></i> <?= $_print_qr ?></a>
+    <a class="btn bg-info" title="<?= isset($langid) && $langid === 'ar' ? 'طباعة صغيرة' : 'Print Small' ?>" href="./voucher/print.php?id=<?= $urlprint; ?>&small=yes&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> <?= $_print_small ?></a>
 </div>
 <table class="table">
   <tr>
     <td class="align-middle"><?= $_qty ?></td><td><div><input class="form-control " type="number" name="qty" min="1" max="500" value="1" required="1"></div></td>
   </tr>
   <tr>
-    <td class="align-middle">Server</td>
+    <td class="align-middle"><?= isset($langid) && $langid === 'ar' ? 'الخادم' : 'Server' ?></td>
     <td>
 		<select class="form-control " name="server" required="1">
 			<option>all</option>
@@ -409,7 +409,7 @@ date_default_timezone_set($_SESSION['timezone']);
     </td>
   </tr>
 	<tr>
-    <td class="align-middle"><?= $_comment ?></td><td><input class="form-control " type="text" title="No special characters" id="comment" autocomplete="off" name="adcomment" value=""></td>
+    <td class="align-middle"><?= $_comment ?></td><td><input class="form-control " type="text" title="<?= isset($langid) && $langid === 'ar' ? 'لا تستخدم رموزًا خاصة' : 'No special characters' ?>" id="comment" autocomplete="off" name="adcomment" value=""></td>
   </tr>
    <tr >
     <td  colspan="4" class="align-middle w-12"  id="GetValidPrice">
